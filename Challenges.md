@@ -1,5 +1,10 @@
 This is a list of various challenges that I encountered when working through this assignment. They are separated by mainly front-end and back-end and further divided up as needed.
 
+# Starting the project
+It as at first a bit daunting to start the assignment, like with any project. I knew I had a lot of time to do this assignment but I did not know how long everything would take to implement, I wanted get a quick head start but I also wanted to ensure I met every requirement to a high standard and did not rush any component of the application. I did this by trying to just start with a simple skeleton of the application, A base that could be expanded upon. 
+
+This was achieved by, setting up the file structure, sending the index.html file, ensuring that React and Typescript was working, etc. Once the outline of the ExpressJS app and the structure of the front-end was set, it was easy to have a clear understanding of the application flow and make changes later on, this also helped prevent any major refactoring from misunderstanding requirements or bad architecture.
+
 # Learning Jest
 I surprising have had little exposure to using test frameworks, especially for unit testing. I have used [Selenium](https://www.selenium.dev/) with [Cucumber](https://cucumber.io/docs/guides/overview/) in the past to make end-to-end tests but I found those tools to become very clunky very quickly. 
 
