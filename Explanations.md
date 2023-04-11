@@ -1,7 +1,5 @@
-## Introduction
 This is a list of explanations and commentary about the reasoning behind my implementation decisions.
 
-## App Overall
 ### Architecture
 I choose to do a Single Page Application (SPA) as I felt that the usage flow was not complicated enough that the application need to be broken up into pages or that there was a requirement to bookmark a position somewhere in the flow. 
 
