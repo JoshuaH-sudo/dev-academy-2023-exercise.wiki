@@ -7,6 +7,9 @@ I felt that making things into modular components or views was better because, t
 
 I did consider using [Remix](https://remix.run/) to create client side routing as each view (Journey, Station and Single Station) needed to make a request to the back-end on mount. Having a client router would have help streamlined this process but I felt it wasn't necessary, as there was no complex navigation or sever-side rendering of components and it would not enhanced the app all that much. 
 
+# CSV Data Handling
+I was worried that if the HSL site was down or whoever clone my assignment, might not have access to the dataset which would prevent them from running the app. So I choose to compress the data in a tar ball to help ensure that during demonstration of this assignment, the data will always be available to use.
+
 # Tech stack
 I choose to use a standard tech stack for this web application, as it is what I am most experienced in and what I believed would handle the problem the best. 
 
