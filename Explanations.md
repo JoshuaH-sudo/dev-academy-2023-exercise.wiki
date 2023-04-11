@@ -2,6 +2,13 @@
 This is a list of explanations and commentary about the reasoning behind my implementation decisions.
 
 ## App Overall
+### Architecture
+I choose to do a Single Page Application (SPA) as I felt that the usage flow was not complicated enough that the application need to be broken up into pages or that there was a requirement to bookmark a position somewhere in the flow. 
+
+I felt that making things into modular components or views was better because, there was only one main piece of information displayed at any time, the journeys table or station table. Another benefit is the single station view, having the station's details be displayed in a modal allowed for easy transition between the stations list in the table and the details of each station. This quick transition within different sections of the app has a more responsive feel to user interaction, instead of the whole page loading in on every switch, only a small sections where data is being displayed requires some loading state. This could have still been achieved with tools like Remix or React Router.
+
+I did consider using [Remix](https://remix.run/) to create client side routing as each view (Journey, Station and Single Station) needed to make a request to the back-end on mount. Having a client router would have help streamlined this process but I felt it wasn't necessary, as there was no complex navigation or sever-side rendering of components and it would not enhanced the app all that much. 
+
 ### Tech stack
 I choose to use a standard tech stack for this web application, as it is what I am most experienced in and what I believed would handle the problem the best. 
 
