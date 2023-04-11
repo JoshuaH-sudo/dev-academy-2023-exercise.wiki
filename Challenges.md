@@ -14,7 +14,7 @@ The library worked great and was quick to get setup. However there were two main
 1. Import in the png assets to display the drop down pin.
 2. Re-render the map when stations switch within the single station view.
 
-The first problem was solved by updating my web-pack build script to handle png file imports and places them within the public folder that was easy to access, as the leaflet library by default expected the images to be in /public not /public/dist like I had placed everything else in. I then updated the express routes to serve the static files within the root of the /public folder. 
+The first problem was solved by updating my web-pack build script to [handle png file imports](https://github.com/JoshuaH-sudo/dev-academy-2023-exercise/blob/main/build/webpack/webpack.dev.js#L27) and place them within the public folder that was easy to access, as the leaflet library by default expected the images to be in /public not /public/dist like I had placed everything else in. I then updated the express routes to [serve the static files within the root of the /public folder](https://github.com/JoshuaH-sudo/dev-academy-2023-exercise/blob/main/src/server/index.ts#L32). 
 
 This was a fun problem as it did not require a lot of code to solve but instead improvement to the overall build and bundling of the client code. Setting up things like environment is a aspect of web programming I find can be quite challenging as the code base is never really aware of what environment it is in.
 
