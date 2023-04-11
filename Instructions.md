@@ -1,23 +1,23 @@
-## Prerequisite
+# Prerequisite
 Have [Docker](https://www.docker.com/) and [Yarn](https://yarnpkg.com/) install on your machine. 
 
-## Installation
+# Installation
 `yarn install`
 
-## Run App
+# Run App
 `yarn docker`
 
-## Run Tests
-### All tests
+# Run Tests
+## All tests
 `yarn tests`
-### Front-end tests
+## Front-end tests
 `yarn frontend_tests`
-### Back-end tests
+## Back-end tests
 `yarn backend_tests`
 
-## Using App
-### Journal View
+# Using App
+## Journal View
 
-### Station View
+## Station View
 
-### Single Station View
+## Single Station View
