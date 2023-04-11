@@ -6,3 +6,18 @@ I surprising have had little exposure to using test frameworks, especially for u
 Jest is always recommended when ever I look up testing suites for applications using React and has been a tool I wanted to learn for a long time. I was very impressed how easy it was to use once I understood what was exactly. I kept confusing the test runner with test libraries like `testing-library/react`, I had assumed that Jest somehow was meant to handle the rendering and checking of my components. I eventually learned what jest was and while though it is considered the standard for testing React applications, it can be used for any frameworks, like the back-end tests with Node / MongoDB environment.
 
 Through this assignment I now know what it is and I understand more on how to use it appropriately to tests my code regardless of the framework or environment.
+
+# Getting leaflet to work
+Google maps api was my first choice to display the station map data but it took setting up an account and billing information. So instead, I used a library called, [Leaflet](https://leafletjs.com/) which uses Open Streets Map and with a wrapper, [React Leaflet](https://react-leaflet.js.org/) to make it easier to use.
+
+The library worked great and was quick to get setup. However there were two main problem I encountered:
+1. Import in the png assets to display the drop down pin.
+2. Re-render the map when stations switch within the single station view.
+
+The first problem was solved by updating my web-pack build script to handle png file imports and places them within the public folder that was easy to access, as the leaflet library by default expected the images to be in /public not /public/dist like I had placed everything else in. I then updated the express routes to serve the static files within the root of the /public folder. 
+
+This was a fun problem as it did not require a lot of code to solve but instead improvement to the overall build and bundling of the client code. Setting up things like environment is a aspect of web programming I find can be quite challenging as the code base is never really aware of what environment it is in.
+
+The second problem was trying to get a library like Leaflet to work within a framework like React. Even with the React Leaflet wrapper, it had certain limitations due to its properties being [immutable by default](https://react-leaflet.js.org/docs/start-introduction/#component-properties), which made it hard to update the UI when things changed. So to workaround this, I set the key of the Leaflet map component to the station id, so when the station id changed this would cause the Leaflet map to re-render and updating the UI.
+
+This was a strange solution, as most of the time you set the key value to something consistent to prevent unnecessary re-renders. However, this solution needed me to break what I would consider standard rules to achieve the result I required. This trick will definitely be added to my React toolbox the next time I need to force something to render.
