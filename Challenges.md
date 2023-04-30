@@ -26,3 +26,23 @@ This was a fun problem as it did not require a lot of code to solve but instead 
 The second problem was trying to get a library like Leaflet to work within a framework like React. Even with the React Leaflet wrapper, it had certain limitations due to its properties being [immutable by default](https://react-leaflet.js.org/docs/start-introduction/#component-properties), which made it hard to update the UI when things changed. So to workaround this, I set the [key of the Leaflet map component to the station id](https://github.com/JoshuaH-sudo/dev-academy-2023-exercise/blob/main/src/client/components/single_station_view/components/Station_map.tsx#L33), so when the station id changed this would cause the Leaflet map to re-render and updating the UI.
 
 This was a strange solution, as most of the time you set the key value to something consistent to prevent unnecessary re-renders. However, this solution needed me to break what I would consider standard rules to achieve the result I required. This trick will definitely be added to my React toolbox the next time I need to force something to render.
+
+# AWS ECS CI/CD deployment
+I encountered and overcame many problems along the way in trying to use AWS with no previous knowledge. 
+
+## Defining the task definitions and cloud formation. 
+When I first started using AWS I tried manually creating containers and services on ECS. 
+This was very challenging as I did not understand what all the various options meant and how to link the mongoDB container to the app container. Luckily, docker-compose has ECS integration and automated this process with the [convert](https://docs.docker.com/cloud/ecs-integration/) which helped me get started in deploying the application.
+
+## Setting database credentials and storing secrets.
+I originally made a error when I first started committing my cloud-formation changes, where I stored the credentials in the repo. I did not realize at first, that environment variables and normal docker secrets are stored in plain text within the template. I quickly reset the credentials used and edited the docker compose file to use AWS secrets, which were supported by docker, to pass in the variables safety. 
+
+However for some reason, I could not set the root username and password for my mongoDB container. When I set the root credentials it would prevent the app container or the Mongo Compass tool from connecting. Here is a list of alternatives I tried to fix this issue. 
+
+1. As secrets are stored in /run/secrets/secret_name as a text file, I tried setting the secrets to the supported MONGO_INIT_ROOT_(USERNAME/PASSWORD)_FILE environment variables but this did not work. I originally though that the AWS secrets were not being passed but this same method work to pass the MONGO_URI via the MONGO_URI_FILE environment variable to the app container. I confirmed that the variables were being passed as I tried setting the credentials during the GitHub action deployment workflow, it still did not work. So I knew the secrets were being passed.
+
+2. I tried using a initdb script to the container to try and set the root credentials programmatically but I was not able to successfully pass the script in and could not determine as to why.
+
+3. I tried avoiding setting the mongo container in the AWS cloud-formation and use [Mongo Atlas](https://www.mongodb.com/atlas) which would export the hassle of managing the database and the container. However, even though I allowed my cluster to accept any access IP. The app container in AWS was not able to connect, even though the same uri worked locally. Atlas does provided a [private connection endpoint](https://aws.amazon.com/blogs/apn/connecting-applications-securely-to-a-mongodb-atlas-data-plane-with-aws-privatelink/) to link a AWS service to it but this would have cost more than $30-$40 a month, for the purpose of the exercise I felt that it was not necessary.
+
+In the end, the only thing I could do to provide some level of security was to not expose mongoDB's port (27017) which prevent direct access outside the ECS service network. This is not ideal but for the sake of time and because the application does not contain any sensitive data, I felt it best to leave it and focus on polishing the rest of the application.
