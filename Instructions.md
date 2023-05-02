@@ -31,7 +31,7 @@ This application was designed to mainly be run on a linux, WSL or equivalent OS/
 
 ### Docker image
 ```
-docker pull joshuahsudo/hsl_bike_app
+docker pull joshuahsudo/hsl_bike_app:latest
 ```
 
 # Using App
