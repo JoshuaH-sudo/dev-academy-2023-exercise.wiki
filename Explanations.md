@@ -24,6 +24,9 @@ Mongoose / MongoDB already provided fairly simple methods that could sort throug
 ## [React](https://react.dev/) and [Emotion](https://emotion.sh/docs/introduction)
 React is amazing to work with and is a big favorite of mine, I have a small amount of experience with other frameworks like Angular but I found React has a smaller learning curve. I also like that the logic and styling / presentation are kept in the same file. While though I like to keep aspects of logic in my code separated, the presentation of data and the handling of it are very dependent of each other, like sorting table items or applying a on-click handler, how the data is transformed will dictate how it is presented and vise-versa. It is also the framework required to use [Elastic's UI libary](https://eui.elastic.co/#/).
 
+## [AWS ECS](https://aws.amazon.com/ecs/)
+I have had small experiences with AWS and its tools but I have never tried it out in a project, so I took it as a good learning opportunity. The biggest advantage to AWS ECS, is that docker has [ECS integration support](https://docs.docker.com/cloud/ecs-integration/) to automate the process of deploying docker compose files to ECS. Docker compose has the `convert` / `config` feature that automatically parses the `docker-compose.yml` to the cloud-formation template. There is also a GitHub Action plugins that can allow me to update the template during the workflow execution to use the latest pushed docker image which was apart of the same workflow.
+
 ## [Elastic UI (EUI)](https://eui.elastic.co/#/)
 This is a UI library that I love to use, as it can make an app look beautiful with minimal effort. It has a lot of fun features in its framework like tutorial guides, tables and forms. This suites the requirements of the assignment perfectly and allowed me to focus more on the core application without worrying about table functions like sort and pagination, modals and many more.
 
