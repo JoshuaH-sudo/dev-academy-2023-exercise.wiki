@@ -14,6 +14,8 @@ This application was designed to mainly be run on a linux, WSL or equivalent OS/
 - Run `MONGO_URI=<mongo_uri> PORT=8080 yarn start`
 - Open browser [here](http://localhost:8080/)
 
+**Note:** Example mongo_uri: `mongodb://localhost:27017/hsl_bike_app`
+
 ### Run docker stack from repo
 - Clone repo
 - Run either (will setup mongo database and run the app):
