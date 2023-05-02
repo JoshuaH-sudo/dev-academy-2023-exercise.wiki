@@ -47,7 +47,7 @@ However for some reason, I could not set the root username and password for my m
 
 In the end, the only thing I could do to provide some level of security was to not expose mongoDB's port (27017) which prevent direct access outside the ECS service network. This is not ideal but for the sake of time and because the application does not contain any sensitive data, I felt it best to leave it and focus on polishing the rest of the application.
 
-# Separating development requirements from deployment.
+# Separating development and deployment requirements.
 While trying to make a feature rich project to demonstrate my skills and knowledge, I did go down a few rabbit holes that led to a waste of time and implementing features that were not necessary. As sometimes I did not separate the concerns or problems of development with the actually application requirements and the end result.
 
 When I started this application I wanted to leave enough time to polish the application and not submit it in the last week. So once I had completed all the required and optional tasks for the assignment, I could focus on making cool new features and make my project stand out. However near the end of this project, I had spent a lot of time trying to get the ECS deployment trying to work and was running out of time. Most features and branches I worked on were necessary and had a purpose but the improvement to the CSV importing was not needed.
