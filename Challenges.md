@@ -57,3 +57,10 @@ Throughout development on the project, I had to reset the test database multiple
 By going downing this rabbit hole, I ended up implementing more code than needed and I made a mistake of not developing it in a feature branch to make it easy to turn back, once I realized my mistake. This dropped my code coverage percentage, which I try to keep at %80 or more. So I then had to write more tests and placed extra stress myself as the deadline for the exercise approached.
 
 This taught me to be patience with my work even when getting near the end of a project where the pressure, "to just be done with it", builds up. I was able to realize my mistake early enough to note continue down rabbit hole and allowed me to finalize my project.
+
+# Duplicate code and logic
+Later in the project I found that I was copying a fair bit of code between the station and journey controller, as a they both shared a very similar requirements like `get_config()` and `create_file_tracker()`. I kept most of it separated early in the project, as I felt that I would start to add more collection / controller specific logic similar to the pagination/query or CSV import methods which had different parsing requirements. 
+
+Still the pagination logic and the file_tracking logic could have been consolidated to a singular module or class and pass in a parameter to define which collection to look at. This will lower the amount of tests I would need to write and make the code base more slim and easier to manage. 
+
+If I had more time on the project, I would refactor the common controller functions and other parts of the code. It is important to make code modular and keep concerns separate but sometimes it is good to consolidate common functionality, once a point is reached where the requirements of an application become clearer and understood.
