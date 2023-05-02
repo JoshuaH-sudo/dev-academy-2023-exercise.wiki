@@ -27,7 +27,7 @@ This application was designed to mainly be run on a linux, WSL or equivalent OS/
 **Note:** To run the production version, you must set the variables in the `environment/` folder, which will be used as secrets in the stack.
 Make sure to remove the, `TEMPLATE.`, prefix from the file name.
 
-**Example MONGO_URI:** `<db_username>:<db_password>@app_database/`
+**Example mongo_uri:** `<db_username>:<db_password>@app_database/`
 
 ### Run tests
 - Run all tests: `yarn test`
