@@ -40,22 +40,32 @@ docker pull joshuahsudo/hsl_bike_app:latest
 
 # Using App
 ## Journal View
+Filter table items by imputing a query in the search bar and using the filter options next to it. You can filter by return and departure stations.
 ### Search and filtering
 ![search_and_filter_demo](https://user-images.githubusercontent.com/82687433/231115918-068c1bdb-5f15-4def-9afb-e82fef0eb23e.gif)
 
 ### Pagination and sorting
+Set the item limit by the bottom left corner of the table and use the page navigation on the bottom right of the table to select the correct page.
 ![sorting_and_pagination_demo](https://user-images.githubusercontent.com/82687433/231116132-d3ea3fc4-3fe9-4228-aeb3-ebdb08bc53a5.gif)
 
 ## Station View
-### Table Actions (Same as Journal view)
+### Table Actions
+Same as the journey table but you can filter by capacity at each station.
 ![station_table_demo](https://user-images.githubusercontent.com/82687433/231117724-46ae0d86-ebd9-4972-8b4b-cda0ad8c114f.gif)
 
 ## Single Station View
 ### Open Single Station
+Click the station's name to see various stats of any station including:
+- Journeys started.
+- Journeys ended.
+- Average covered distance of journeys starting or ending at the station.
+- Top popular stations returning to or departing from this station.
 ![open_single_station_demo](https://user-images.githubusercontent.com/82687433/231119145-1fce8dbb-669b-48db-94f7-591e3ea31c9d.gif)
 
 ### Filter Statistic By Month
+Slide the monthly time filter to get statistics ranging from the start and end of the selected month.
 ![filter_month_demo](https://user-images.githubusercontent.com/82687433/231119315-8b904b04-b0f1-4c6a-bf22-9b72bcbd251e.gif)
 
 ### Switch between stations
+Traverse between different station information screens by clicking through the popular stations list.
 ![station_switch_demo](https://user-images.githubusercontent.com/82687433/231120154-e2fae42c-0d3f-418b-986c-397adb12ea2a.gif)
